@@ -1,0 +1,9 @@
+class Solution:
+    def topKFrequent(self, nums: List[int], k: int) -> List[int]:
+        num_counter = {}
+
+        for num in nums:
+            num_counter[num] = num_counter.setdefault(num,0) + 1
+
+        sorted_nums = dict(sorted(num_counter.items(),key = lambda x:x[1], reverse = True))
+        return list(sorted_nums.keys())[:k]
